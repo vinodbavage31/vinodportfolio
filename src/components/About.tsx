@@ -8,15 +8,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import resumePreview from "@/assets/resume-preview.png";
 
 const About = () => {
   const { ref, isVisible } = useScrollAnimation(0.1);
   const [isResumeDialogOpen, setIsResumeDialogOpen] = useState(false);
-  const [showResumePreview, setShowResumePreview] = useState(false);
 
   const handleViewResume = () => {
-    setShowResumePreview(true);
+    window.open("https://drive.google.com/file/d/1IQWryKG9JhMMZbhqED2H2zcxKEuKummQ/view?usp=sharing", "_blank");
+    setIsResumeDialogOpen(false);
   };
 
   return (
@@ -101,54 +100,35 @@ const About = () => {
               <DialogTitle className="text-xl font-semibold gradient-text text-center">Resume</DialogTitle>
             </DialogHeader>
             
-            {!showResumePreview ? (
-              <div className="flex flex-col gap-4 py-4">
-                <a
-                  href="/Vinod_Bavage_Resume.pdf"
-                  download
-                  className="flex items-center gap-4 p-4 glass-card rounded-xl border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 group"
-                  onClick={() => setIsResumeDialogOpen(false)}
-                >
-                  <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg">
-                    <Download className="h-6 w-6 text-primary group-hover:scale-110 transition-transform" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Download Resume</p>
-                    <p className="text-sm text-muted-foreground">Save PDF to your device</p>
-                  </div>
-                </a>
-
-                <button
-                  onClick={handleViewResume}
-                  className="flex items-center gap-4 p-4 glass-card rounded-xl border border-accent/20 hover:border-accent/50 transition-all duration-300 hover:-translate-y-1 group text-left"
-                >
-                  <div className="p-3 bg-gradient-to-br from-accent/20 to-accent/5 rounded-lg">
-                    <Eye className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">View Resume</p>
-                    <p className="text-sm text-muted-foreground">Preview resume here</p>
-                  </div>
-                </button>
-              </div>
-            ) : (
-              <div className="animate-in zoom-in-95 fade-in duration-300">
-                <button
-                  onClick={() => setShowResumePreview(false)}
-                  className="mb-4 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  ← Back to options
-                </button>
-                <div className="rounded-xl overflow-hidden border border-primary/20 shadow-lg max-h-[70vh] overflow-y-auto">
-                  <img
-                    src={resumePreview}
-                    alt="Vinod Bavage Resume"
-                    className="w-full h-auto object-contain"
-                    style={{ imageRendering: 'crisp-edges' }}
-                  />
+            <div className="flex flex-col gap-4 py-4">
+              <a
+                href="/Vinod_Bavage_Resume.pdf"
+                download
+                className="flex items-center gap-4 p-4 glass-card rounded-xl border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 group"
+                onClick={() => setIsResumeDialogOpen(false)}
+              >
+                <div className="p-3 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg">
+                  <Download className="h-6 w-6 text-primary group-hover:scale-110 transition-transform" />
                 </div>
-              </div>
-            )}
+                <div>
+                  <p className="font-medium text-foreground">Download Resume</p>
+                  <p className="text-sm text-muted-foreground">Save PDF to your device</p>
+                </div>
+              </a>
+
+              <button
+                onClick={handleViewResume}
+                className="flex items-center gap-4 p-4 glass-card rounded-xl border border-accent/20 hover:border-accent/50 transition-all duration-300 hover:-translate-y-1 group text-left"
+              >
+                <div className="p-3 bg-gradient-to-br from-accent/20 to-accent/5 rounded-lg">
+                  <Eye className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
+                </div>
+                <div>
+                  <p className="font-medium text-foreground">View Resume</p>
+                  <p className="text-sm text-muted-foreground">Opens in Google Drive</p>
+                </div>
+              </button>
+            </div>
           </DialogContent>
         </Dialog>
 
