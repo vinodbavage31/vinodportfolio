@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -30,6 +30,11 @@ const Footer = () => {
       icon: Mail,
       href: "mailto:bavagevinod604@gmail.com",
       label: "Email",
+    },
+    {
+      icon: MessageCircle,
+      href: "https://discord.com/channels/@me",
+      label: "Discord",
     },
   ];
 
