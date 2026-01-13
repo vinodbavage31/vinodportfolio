@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Github, Linkedin } from "lucide-react";
+import { Menu, X, Github, Linkedin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
@@ -78,6 +78,15 @@ const Navigation = () => {
               aria-label="GitHub"
             >
               <Github className="h-5 w-5" />
+            </a>
+            <a
+              href="https://discord.com/channels/@me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors hover:drop-shadow-[0_0_8px_hsl(var(--primary)/0.5)]"
+              aria-label="Discord"
+            >
+              <MessageCircle className="h-5 w-5" />
             </a>
             <Button
               variant="ghost"

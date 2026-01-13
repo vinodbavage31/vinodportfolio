@@ -98,9 +98,11 @@ const Hero = () => {
                 <img
                   src={profileImage}
                   alt="Vinod Bavage - Data Scientist"
-                  className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl object-cover object-top border-2 border-primary/30 shadow-2xl"
+                  className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl object-cover border-2 border-primary/30 shadow-2xl"
                   style={{
                     boxShadow: '0 25px 50px -12px hsl(190 100% 50% / 0.25), 0 0 60px -15px hsl(280 100% 65% / 0.3)',
+                    objectPosition: 'center 15%',
+                    transform: 'scale(1.1)',
                   }}
                 />
                 
