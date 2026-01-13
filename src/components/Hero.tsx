@@ -1,8 +1,43 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/profile-new.jpg";
+import { useState, useEffect } from "react";
 
 const Hero = () => {
+  const roles = ["Data Scientist", "Machine Learning Engineer"];
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+    const typingSpeed = isDeleting ? 50 : 100;
+    const pauseTime = isDeleting ? 500 : 2000;
+
+    if (!isDeleting && displayText === currentRole) {
+      // Pause before deleting
+      const timeout = setTimeout(() => setIsDeleting(true), pauseTime);
+      return () => clearTimeout(timeout);
+    }
+
+    if (isDeleting && displayText === "") {
+      // Move to next role
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      setDisplayText((prev) =>
+        isDeleting
+          ? prev.slice(0, -1)
+          : currentRole.slice(0, prev.length + 1)
+      );
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, roleIndex, roles]);
+
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -39,8 +74,11 @@ const Hero = () => {
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold gradient-text neon-text">
                 Vinod Bavage
               </h1>
-              <p className="text-xl md:text-2xl font-medium bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Data Scientist & Machine Learning Engineer
+              <p className="text-xl md:text-2xl font-medium h-8 md:h-10">
+                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  {displayText}
+                </span>
+                <span className="inline-block w-0.5 h-6 md:h-7 bg-primary ml-1 animate-pulse" />
               </p>
               
               {/* Location badge */}
