@@ -1,6 +1,8 @@
-const AIBackground = () => {
+import { memo } from "react";
+
+const AIBackground = memo(() => {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-background">
+    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-background" style={{ willChange: 'auto', contain: 'strict' }}>
       {/* Main mesh gradient */}
       <div className="absolute inset-0 bg-[image:var(--gradient-mesh)]" />
       
@@ -55,6 +57,8 @@ const AIBackground = () => {
       }} />
     </div>
   );
-};
+});
+
+AIBackground.displayName = "AIBackground";
 
 export default AIBackground;
