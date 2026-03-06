@@ -50,8 +50,8 @@ const Footer = () => {
             <div>
               <h3 className="text-lg font-semibold mb-3 gradient-text">Vinod Bavage</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Data Scientist & ML Engineer passionate about building intelligent solutions 
-                that solve real-world problems.
+                AI Engineer & Founder of Vinxlogix — building intelligent AI solutions 
+                and automation systems.
               </p>
             </div>
 
