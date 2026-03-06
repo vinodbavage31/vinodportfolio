@@ -1,10 +1,10 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/profile-new.jpg";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 
 const Hero = () => {
-  const roles = ["AI Engineer", "Founder of Vinxlogix"];
+  const roles = useMemo(() => ["AI Engineer", "Founder of Vinxlogix"], []);
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -36,9 +36,9 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIndex, roles]);
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, []);
 
   return (
     <section id="home" className="min-h-screen flex items-center pt-16 relative overflow-hidden">
@@ -119,6 +119,8 @@ const Hero = () => {
                 <img
                   src={profileImage}
                   alt="Vinod Bavage - AI Engineer"
+                  loading="eager"
+                  decoding="async"
                   className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl object-cover border-2 border-primary/30 shadow-2xl"
                   style={{
                     boxShadow: '0 25px 50px -12px hsl(190 100% 50% / 0.25), 0 0 60px -15px hsl(280 100% 65% / 0.3)',

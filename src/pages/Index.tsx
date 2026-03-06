@@ -1,15 +1,22 @@
+import { lazy, Suspense } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import CurrentlyWorkingOn from "@/components/CurrentlyWorkingOn";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Initiatives from "@/components/Initiatives";
-import Certifications from "@/components/Certifications";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 import AIBackground from "@/components/AIBackground";
+
+// Lazy load below-fold sections
+const About = lazy(() => import("@/components/About"));
+const CurrentlyWorkingOn = lazy(() => import("@/components/CurrentlyWorkingOn"));
+const Experience = lazy(() => import("@/components/Experience"));
+const Skills = lazy(() => import("@/components/Skills"));
+const Projects = lazy(() => import("@/components/Projects"));
+const Initiatives = lazy(() => import("@/components/Initiatives"));
+const Certifications = lazy(() => import("@/components/Certifications"));
+const Contact = lazy(() => import("@/components/Contact"));
+const Footer = lazy(() => import("@/components/Footer"));
+
+const SectionFallback = () => (
+  <div className="min-h-[200px]" />
+);
 
 const Index = () => {
   return (
@@ -18,16 +25,20 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
-        <About />
-        <CurrentlyWorkingOn />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Initiatives />
-        <Certifications />
-        <Contact />
+        <Suspense fallback={<SectionFallback />}>
+          <About />
+          <CurrentlyWorkingOn />
+          <Experience />
+          <Skills />
+          <Projects />
+          <Initiatives />
+          <Certifications />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 };
