@@ -4,7 +4,7 @@ import profileImage from "@/assets/profile-new.jpg";
 import { useState, useEffect } from "react";
 
 const Hero = () => {
-  const roles = ["Data Scientist", "Machine Learning Engineer"];
+  const roles = ["AI Engineer", "Founder of Vinxlogix"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -15,13 +15,11 @@ const Hero = () => {
     const pauseTime = isDeleting ? 500 : 2000;
 
     if (!isDeleting && displayText === currentRole) {
-      // Pause before deleting
       const timeout = setTimeout(() => setIsDeleting(true), pauseTime);
       return () => clearTimeout(timeout);
     }
 
     if (isDeleting && displayText === "") {
-      // Move to next role
       setIsDeleting(false);
       setRoleIndex((prev) => (prev + 1) % roles.length);
       return;
@@ -44,15 +42,12 @@ const Hero = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center pt-16 relative overflow-hidden">
-      {/* Hero gradient overlay */}
       <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
       
-      {/* Large decorative orbs with strong glow */}
       <div className="absolute top-10 right-10 w-80 h-80 bg-primary/20 rounded-full blur-[100px] animate-pulse-glow" />
       <div className="absolute bottom-20 left-10 w-96 h-96 bg-accent/20 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '2s' }} />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-primary/5 rounded-full blur-[150px]" />
       
-      {/* Hexagon grid pattern */}
       <div className="absolute inset-0 opacity-[0.04]">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -67,9 +62,7 @@ const Hero = () => {
 
       <div className="section-container py-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          {/* Left Content */}
           <div className="text-center lg:text-left space-y-6 order-2 lg:order-1">
-            {/* Name & Role */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold gradient-text neon-text">
                 Vinod Bavage
@@ -81,21 +74,17 @@ const Hero = () => {
                 <span className="inline-block w-0.5 h-6 md:h-7 bg-primary ml-1 animate-pulse" />
               </p>
               
-              {/* Location badge */}
               <div className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground">
                 <MapPin className="h-4 w-4 text-primary" />
                 <span>Hyderabad, India</span>
               </div>
             </div>
 
-            {/* Professional Summary */}
             <p className="text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Recent AI & ML Engineering graduate passionate about transforming data into actionable insights. 
-              Specialized in predictive modeling, deep learning, and building end-to-end ML pipelines 
-              that solve real-world business problems.
+              AI Engineer specializing in Large Language Models, intelligent automation, 
+              and building production-ready AI systems that solve real-world business problems.
             </p>
 
-            {/* CTA Buttons */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
               <Button
                 size="lg"
@@ -116,26 +105,20 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right - Floating Profile Image */}
           <div className="flex justify-center order-1 lg:order-2">
             <div className="relative group">
-              {/* Animated glow background */}
               <div className="absolute -inset-8 rounded-2xl bg-gradient-to-r from-primary via-accent to-primary opacity-30 blur-2xl group-hover:opacity-50 transition-all duration-700 animate-pulse-glow" />
               
-              {/* Floating animation container */}
               <div className="relative animate-float">
-                {/* Outer decorative ring */}
                 <div className="absolute -inset-4 rounded-2xl bg-gradient-to-br from-primary/40 via-accent/30 to-primary/40 opacity-60 blur-sm" />
                 
-                {/* Inner gradient border */}
                 <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary p-0.5">
                   <div className="w-full h-full rounded-2xl bg-background/90" />
                 </div>
                 
-                {/* Profile Image */}
                 <img
                   src={profileImage}
-                  alt="Vinod Bavage - Data Scientist"
+                  alt="Vinod Bavage - AI Engineer"
                   className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl object-cover border-2 border-primary/30 shadow-2xl"
                   style={{
                     boxShadow: '0 25px 50px -12px hsl(190 100% 50% / 0.25), 0 0 60px -15px hsl(280 100% 65% / 0.3)',
@@ -144,7 +127,6 @@ const Hero = () => {
                   }}
                 />
                 
-                {/* Decorative corner accents */}
                 <div className="absolute -top-2 -left-2 w-8 h-8 border-t-2 border-l-2 border-primary rounded-tl-lg" />
                 <div className="absolute -top-2 -right-2 w-8 h-8 border-t-2 border-r-2 border-accent rounded-tr-lg" />
                 <div className="absolute -bottom-2 -left-2 w-8 h-8 border-b-2 border-l-2 border-accent rounded-bl-lg" />
@@ -154,7 +136,6 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
         <div className="text-center pt-12">
           <button
             onClick={() => scrollToSection("about")}
