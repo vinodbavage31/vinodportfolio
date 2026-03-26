@@ -60,13 +60,7 @@ const About = () => {
             </div>
             <span className="text-sm font-medium text-foreground/80 group-hover:text-accent transition-colors">LinkedIn</span>
           </a>
-          <a href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-3 p-6 glass-card rounded-2xl border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_hsl(190_100%_50%/0.3)] cursor-pointer min-w-[120px]">
-            <div className="p-4 bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl group-hover:from-primary/30 group-hover:to-primary/10 transition-all duration-300">
-              <MessageCircle className="h-10 w-10 text-primary group-hover:scale-110 transition-transform duration-300" />
-            </div>
-            <span className="text-sm font-medium text-foreground/80 group-hover:text-primary transition-colors">Discord</span>
-          </a>
+
           <button onClick={() => setIsResumeDialogOpen(true)}
             className="group flex flex-col items-center gap-3 p-6 glass-card rounded-2xl border border-primary/20 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_hsl(190_100%_50%/0.3)] cursor-pointer min-w-[120px]">
             <div className="p-4 bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl group-hover:from-primary/30 group-hover:to-primary/10 transition-all duration-300">
