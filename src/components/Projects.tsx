@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, Github, Star, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Star, Sparkles, Globe, Smartphone, Briefcase, Rocket } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,11 +28,43 @@ const Projects = () => {
       github: "https://github.com/vinodbavage31",
       highlights: ["4+ Diseases", "Real-time", "CNN Model"],
     },
+    {
+      title: "Matru Bharati – Full Stack Website",
+      type: "Client Project",
+      typeIcon: "briefcase" as const,
+      description:
+        "A comprehensive full-stack website for Matru Bharati, showcasing rich content and features for user engagement and community interaction.",
+      technologies: ["Full Stack", "React", "Node.js", "MongoDB"],
+      liveDemo: "https://matrubharati.vercel.app/",
+      highlights: ["Full Stack", "Client Work", "Community"],
+    },
+    {
+      title: "Launch My Career – Full Stack Website",
+      type: "Initiative Website",
+      typeIcon: "rocket" as const,
+      description:
+        "A career-focused platform helping freshers break into corporate roles by highlighting real work skills. Launch Your Career with Proof, Not Promises.",
+      technologies: ["Full Stack", "React", "Next.js", "TypeScript"],
+      liveDemo: "https://launchmycareer.vercel.app/",
+      highlights: ["Career Platform", "Skill Showcase", "Initiative"],
+    },
+    {
+      title: "SmartQ – Mobile App",
+      type: "Mobile App",
+      typeIcon: "smartphone" as const,
+      description:
+        "A modern queue management system that lets users join queues via a mobile app, skipping the physical line — reducing wait time and standing stress.",
+      technologies: ["React Native", "Mobile", "Real-time", "UX"],
+      liveDemo: "https://smart-queue-connect.vercel.app/",
+      highlights: ["Mobile App", "Queue Mgmt", "Real-time"],
+    },
   ];
 
   const otherProjects = [
     {
       title: "Game Winner Prediction",
+      type: "ML Project",
+      typeIcon: "globe" as const,
       description:
         "Predictive analytics system to forecast PUBG game outcomes using historical data and ML algorithms.",
       technologies: ["Python", "Scikit-learn", "Pandas", "Data Analysis"],
@@ -40,6 +72,8 @@ const Projects = () => {
     },
     {
       title: "House Price Prediction",
+      type: "ML Project",
+      typeIcon: "globe" as const,
       description:
         "Real estate price prediction model using regression techniques and feature engineering for accurate valuations.",
       technologies: ["Python", "Regression", "Feature Engineering"],
@@ -47,12 +81,23 @@ const Projects = () => {
     },
     {
       title: "Bike Rental Analysis",
+      type: "ML Project",
+      typeIcon: "globe" as const,
       description:
         "Comprehensive analysis and prediction of bike rental trends using temporal patterns and environmental factors.",
       technologies: ["Python", "Time Series", "Pandas", "Visualization"],
       github: "https://github.com/vinodbavage31/bike-rental",
     },
   ];
+
+  const getTypeIcon = (iconName: string) => {
+    switch (iconName) {
+      case "briefcase": return <Briefcase className="h-3 w-3 mr-1" />;
+      case "rocket": return <Rocket className="h-3 w-3 mr-1" />;
+      case "smartphone": return <Smartphone className="h-3 w-3 mr-1" />;
+      default: return <Globe className="h-3 w-3 mr-1" />;
+    }
+  };
 
   return (
     <section id="projects" ref={ref} className="section-padding relative overflow-hidden">
@@ -101,10 +146,18 @@ const Projects = () => {
                 <CardHeader className="relative">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <Badge className="mb-3 bg-gradient-to-r from-primary to-accent text-primary-foreground border-0 shadow-lg">
-                        <Star className="h-3 w-3 mr-1" />
-                        Featured
-                      </Badge>
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        <Badge className="bg-gradient-to-r from-primary to-accent text-primary-foreground border-0 shadow-lg">
+                          <Star className="h-3 w-3 mr-1" />
+                          Featured
+                        </Badge>
+                        {project.type && (
+                          <Badge className="bg-secondary/80 text-foreground border border-border/60">
+                            {getTypeIcon(project.typeIcon)}
+                            {project.type}
+                          </Badge>
+                        )}
+                      </div>
                       <CardTitle className="text-xl leading-tight">
                         {project.title}
                       </CardTitle>
@@ -116,13 +169,15 @@ const Projects = () => {
                 </CardHeader>
                 <CardContent className="space-y-4 relative">
                   {/* Highlights */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.highlights.map((highlight) => (
-                      <Badge key={highlight} variant="outline" className="text-xs font-semibold border-primary/50 bg-primary/10 text-primary">
-                        {highlight}
-                      </Badge>
-                    ))}
-                  </div>
+                  {project.highlights && project.highlights.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {project.highlights.map((highlight) => (
+                        <Badge key={highlight} variant="outline" className="text-xs font-semibold border-primary/50 bg-primary/10 text-primary">
+                          {highlight}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Tech Stack */}
                   <div className="flex flex-wrap gap-2">
@@ -135,12 +190,14 @@ const Projects = () => {
 
                   {/* Actions */}
                   <div className="flex flex-wrap gap-3 pt-2">
-                    <Button asChild size="sm" className="gap-1.5 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 shadow-lg shadow-primary/20">
-                      <Link to={project.detailsLink}>
-                        View Details
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </Button>
+                    {project.detailsLink && (
+                      <Button asChild size="sm" className="gap-1.5 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 shadow-lg shadow-primary/20">
+                        <Link to={project.detailsLink}>
+                          View Details
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </Button>
+                    )}
                     {project.liveDemo && (
                       <Button asChild variant="outline" size="sm" className="gap-1.5 border-primary/40 hover:bg-primary/10">
                         <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
@@ -149,12 +206,14 @@ const Projects = () => {
                         </a>
                       </Button>
                     )}
-                    <Button asChild variant="outline" size="sm" className="gap-1.5 border-border/50 hover:bg-secondary">
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-3.5 w-3.5" />
-                        GitHub
-                      </a>
-                    </Button>
+                    {project.github && (
+                      <Button asChild variant="outline" size="sm" className="gap-1.5 border-border/50 hover:bg-secondary">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github className="h-3.5 w-3.5" />
+                          GitHub
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -178,6 +237,12 @@ const Projects = () => {
                 />
                 
                 <CardHeader className="pb-3">
+                  {project.type && (
+                    <Badge className="mb-2 w-fit bg-secondary/80 text-foreground border border-border/60 text-xs">
+                      {getTypeIcon(project.typeIcon)}
+                      {project.type}
+                    </Badge>
+                  )}
                   <CardTitle className="text-lg">{project.title}</CardTitle>
                   <CardDescription className="text-sm leading-relaxed">
                     {project.description}
