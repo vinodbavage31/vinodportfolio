@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import AIBackground from "@/components/AIBackground";
+import AIAssistant from "@/components/AIAssistant";
 
 // Lazy load below-fold sections
 const About = lazy(() => import("@/components/About"));
@@ -39,6 +40,7 @@ const Index = () => {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      <AIAssistant />
     </div>
   );
 };

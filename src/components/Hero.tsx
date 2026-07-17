@@ -4,7 +4,7 @@ import profileImage from "@/assets/profile-new.jpg";
 import { useState, useEffect, useCallback, useMemo } from "react";
 
 const Hero = () => {
-  const roles = useMemo(() => ["AI Engineer", "Founder of Vinxlogix"], []);
+  const roles = useMemo(() => ["AI Engineer", "Machine Learning Engineer","Data Scientist", "Founder of VinTec Logix"], []);
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
