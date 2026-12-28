@@ -1,0 +1,4 @@
+- [ ] Refresh the portfolio design and homepage structure from the uploaded brief.
+- [ ] Add the user's verified Matrubharati, Chit Fund, and Namma Ruchi projects to the showcase.
+- [ ] Ground the portfolio assistant in approved facts using Lovable AI and secure server handling.
+- [ ] Verify desktop/mobile rendering, navigation, project links, and build checks.
