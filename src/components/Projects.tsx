@@ -52,7 +52,7 @@ const featuredProjects: Project[] = [
   {
     title: "Launch My Career",
     category: "CAREER PLATFORM",
-    description: "A career-focused platform helping aspiring professionals build practical skills and explore opportunities in the IT industry.",
+    description: "A platform dedicated to helping aspiring professionals break into the IT industry by providing practical guidance, career insights, and resources to build job-ready skills.",
     kind: "career",
     liveDemo: "https://launchmycareer.vercel.app/",
   },
@@ -69,7 +69,7 @@ const archiveProjects: Project[] = [
   {
     title: "SmartQ — Mobile App",
     category: "MOBILE · QUEUE MANAGEMENT",
-    description: "A queue management app concept for joining lines digitally and reducing wait-time friction.",
+    description: "A modern queue management system that lets users join queues via a mobile app, skipping the physical line — reducing wait time and standing stress.",
     kind: "queue",
     tags: ["React Native", "Mobile", "Real-time", "UX"],
     liveDemo: "https://smart-queue-connect.vercel.app/",
